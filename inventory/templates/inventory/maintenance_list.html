@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Maintenance Records</h1>
+
+<a href="{% url 'add_maintenance' %}">Add Maintenance</a>
+
+<table>
+    <tr>
+        <th>Equipment</th>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for m in records %}
+    <tr>
+        <td>{{ m.equipment.name }}</td>
+        <td>{{ m.date }}</td>
+        <td>{{ m.description }}</td>
+        <td>
+            <a href="{% url 'update_maintenance' m.id %}">Edit</a> |
+            <a href="{% url 'delete_maintenance' m.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No maintenance records found.</td></tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
